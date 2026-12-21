@@ -1,0 +1,48 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m src.validate_data
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: bc0c6426b91c0a49da1f472009d73b1e
+      size: 80496
+    - path: src/validate_data.py
+      hash: md5
+      md5: 4d8011e3e2765d661584b5620634c7e8
+      size: 758
+    outs:
+    - path: data/validated.flag
+      hash: md5
+      md5: c9e825f4641cd3bec0ba01a0c2d67755
+      size: 9
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: bc0c6426b91c0a49da1f472009d73b1e
+      size: 80496
+    - path: data/validated.flag
+      hash: md5
+      md5: c9e825f4641cd3bec0ba01a0c2d67755
+      size: 9
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 4d2d8053657873393b5fe298468fab96
+      size: 1147
+    - path: src/train.py
+      hash: md5
+      md5: 95bdcdae7c3ecee7803fa57fe45fdcd2
+      size: 3113
+    params:
+      params.yaml:
+        train:
+          n_trials: 20
+          test_size: 0.2
+          seed: 42
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 3b91b4239f34e2bbabd67ccb3f3792d2
+      size: 119
