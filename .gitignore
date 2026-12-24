@@ -6,3 +6,4 @@ mlflow.db
 mlartifacts/
 mlruns/
 metrics/drift_report.html
+.idea/
